@@ -1,0 +1,243 @@
+OBSIDIAN MOUSE LAB    /    GUIDE FRANÇAIS
+Test de souris et suivi des performances pour Windows 11 x64
+
+Extrais l’archive et ouvre Obsidian.exe. Le programme fonctionne en local,
+sans installation, sans musique et sans droits administrateur. Le code C#
+est disponible dans le dépôt du projet. La version distribuée est sans signature numérique.
+
+FRÉQUENCE
+
+Sélectionne 1K, 2K, 4K ou 8K dans Obsidian pour choisir la ligne de référence.
+Règle séparément le taux d’interrogation dans le logiciel de ta souris.
+La cible 8K permet de comparer une souris compatible à 8 000 Hz.
+
+Sur l’accueil, choisis 5 ou 15 secondes avant de lancer le test. Après les
+deux secondes de préparation, le premier mouvement démarre la mesure.
+Fais des cercles rapides et réguliers. Le mode long réduit l’influence d’un
+seul rapport sur la moyenne, à condition de rester en mouvement.
+Le test compte les rapports de mouvement reçus par Windows Raw Input pour la
+première souris déplacée. Laisse la fenêtre au premier plan. Le pointeur peut
+atteindre le bord de l’écran. Échap annule la mesure.
+
+La courbe présente les rapports par tranches de 100 ms. Le taux en direct
+couvre jusqu’à 500 ms. La meilleure seconde est recalculée par pas de 100 ms.
+Les pauses sont comprises dans la moyenne. Le rythme de la main, les DPI et
+les regroupements de messages par Windows influencent la mesure. L’application
+ne mesure ni les transactions USB sur le câble, ni la latence en jeu.
+
+Survole la courbe du bilan pour lire le nombre de rapports par tranche
+et le taux correspondant en Hz. La médiane est celle des taux par tranche
+de 100 ms. La ligne pointillée indique la cible. Le bilan copié précise
+la taille du plus grand lot de mouvements s’il y a eu des lectures groupées.
+Les mouvements du même lot ont la même heure de lecture. Un lot qui arrive
+près d’une limite peut donc modifier les compteurs des tranches voisines.
+Les décimales indiquent le résultat du calcul sans garantir une précision
+matérielle équivalente.
+
+Pour comparer deux réglages, répète chaque essai plusieurs fois à DPI identiques.
+Un résultat plus bas que la cible ne suffit pas à identifier un problème matériel.
+
+STABILITÉ ET COMPARAISON
+
+Le score sur 100 donne le pourcentage des tranches de 100 ms dont le taux
+est à ±5 % de la cible. Pour une cible de 4 000 Hz, chaque tranche de 380 à
+420 rapports inclus est dans la cible. Les pauses comptent aussi. Cet indicateur
+décrit la régularité des volumes reçus près de la cible. Il ne permet pas de
+déduire l’espacement précis entre deux rapports USB.
+
+Dans « Avancés », ouvre « Comparateur de fréquences ». Configure le premier
+taux pris en charge dans le logiciel de la souris. Lance la ligne correspondante,
+puis clique sur « Comparer » à la fin de la mesure. Recommence pour chacun
+des autres taux pris en charge. Le tableau utilise la mesure la plus récente
+par cible pour la souris active au cours de cette session. Un changement de
+périphériques peut vider le comparateur. Les mesures restent dans l’historique.
+
+FOND DU MENU
+
+Le thème de l’accueil couvre toute la fenêtre, y compris le volet de gauche
+et les cartes des tests. L’image est recadrée selon le format de la fenêtre.
+Les autres pages conservent leur fond sombre pour faciliter la lecture.
+
+FORMAT COMPACT
+
+Au premier lancement sur un écran Full HD, l’accueil
+utilise une surface de 920 × 532 pixels, hors bordures et barre de titre.
+Une fenêtre plus petite conserve sa taille. Le thème et les
+réglages de test sont repris. Tu peux redimensionner la fenêtre à la main.
+Obsidian mémorise ensuite la taille choisie.
+
+Ctrl + 0 rétablit le format compact hors mesure. Dans une grande fenêtre,
+le bouton « Réduire le menu » en haut de l’accueil fait la même chose.
+F11 permet de basculer en plein écran et de revenir à la taille précédente.
+
+Appuie sur F11 pour utiliser la définition de ton écran. Sur un écran
+réglé en 1920 × 1080, l’interface occupe les 1920 × 1080 pixels.
+Les images sont mises à l’échelle et recadrées sans déformation.
+Le dernier thème sélectionné est conservé entre deux lancements.
+
+MOUSE LAB     /     DÉMARRAGE RAPIDE
+
+1. Dans la barre de gauche, ouvre Mouse Lab. Bouge la souris à tester.
+2. Appuie sur un bouton pour le voir s’allumer sur le schéma 2D.
+   Le même schéma sert à toutes les souris. L’affichage réagit aux clics
+   gauche, droit et central, aux deux boutons latéraux et au défilement.
+3. Si Windows indique le nom du récepteur, clique sur « Renommer ».
+   Saisis le vrai nom de ta souris et valide. Pour revenir au nom de
+   Windows, efface le texte et valide à nouveau.
+
+DÉTECTION ET NOMS ENREGISTRÉS
+
+« Suivi auto » suit la dernière souris utilisée dans la fenêtre. Clique sur ce
+bouton ou sur le nom en haut de Mouse Lab pour choisir une interface précise.
+Cette sélection fixe concerne seulement Mouse Lab. Elle se termine en cas de
+déconnexion ou en sélectionnant « Suivi automatique » dans la liste.
+
+Les noms de certains claviers peuvent apparaître dans les interfaces souris.
+Bouge la souris à identifier ou sélectionne son récepteur. Si deux souris
+partagent une interface que Windows ne distingue pas, elles partagent aussi
+le nom enregistré. Un nouveau port USB ou le passage du sans-fil au câble
+peut nécessiter de saisir à nouveau le nom de ta souris.
+
+Obsidian lit les noms enregistrés sans modifier le fichier
+preferences-v5.txt.souris. Les changements de nom sont enregistrés dans
+%LOCALAPPDATA%\ObsidianSouris\preferences-v5.txt.noms
+
+VUE EN DIRECT
+
+Une impulsion brève reste visible environ 0,2 seconde. La ligne « Molette »
+montre les déplacements cumulés en crans, d’abord verticaux puis horizontaux.
+
+Les compteurs sont séparés par périphérique. Ils sont alimentés quand Mouse Lab
+est au premier plan, hors sélection et renommage. Les clics dans l’interface
+peuvent aussi être comptés. « Remettre à zéro » efface uniquement
+les compteurs de la souris affichée. La déconnexion les réinitialise également.
+
+La fréquence instantanée est calculée sur les dix dernières tranches complètes
+de 50 ms de mouvements relatifs reçus. Une souris immobile peut indiquer 0 Hz.
+Pour un bilan comparable et exportable, utilise le test « Fréquence » de 5 ou 15 s.
+
+RESSOURCES D’OBSIDIAN
+
+Dans Mouse Lab, clique sur « Détails » en bas de la fenêtre. Le même écran
+est accessible depuis « Mon PC ». La barre et les courbes indiquent la charge
+CPU et la mémoire résidente du processus Obsidian. La mémoire privée engagée
+est affichée séparément. Ces valeurs ne mesurent pas la consommation en watts.
+
+La charge CPU est calculée entre deux relevés, en divisant le temps CPU du
+processus par la durée écoulée et le nombre de processeurs logiques disponibles.
+Le premier relevé affiche un tiret pour le CPU. La mémoire résidente comprend
+les pages partagées. Les courbes gardent les 60 derniers relevés et ajustent
+leur échelle. Les pics concernent la session en cours. Les relevés se font
+environ une fois par seconde, avec une pause pendant les tests et quand la
+fenêtre est minimisée. Après une pause, la charge est la moyenne depuis le
+dernier relevé.
+
+SOURIS ACTIVE
+
+Bouge la souris à tester sur l’écran d’accueil. Son nom apparaît en haut de la
+fenêtre. Si plusieurs souris sont branchées, le bandeau change avec le dernier
+mouvement. Les tests de fréquence et de DPI restent associés à la première
+souris déplacée pendant la mesure. Pour les tests de clic, de réflexes et de
+précision, utilise une seule souris du début à la fin.
+
+Sur l’accueil, clique sur le nom en haut du menu pour lire les informations communiquées par
+Windows et les identifiants du fabricant et du produit quand ils sont disponibles.
+Si seul le nom du récepteur apparaît, clique sur « Modifier le surnom » et saisis
+le nom de ta souris. Ce surnom est temporaire. Pour conserver un nom, utilise
+le bouton « Renommer » dans Mouse Lab. Il ne modifie aucun paramètre Windows.
+
+Le nom utilisé est repris dans les nouveaux résultats, la copie et l’export CSV.
+Le logiciel ne demande aucune saisie de clavier en arrière-plan. Il détecte la
+souris quand il est au premier plan. Les chemins matériels restent internes.
+Les animations du menu s’arrêtent pendant les tests.
+
+PERSONNALISATION
+
+Ouvre « Style » pour choisir Obsidian, Flux, Éclipse, Boréale, Rétro,
+Lunaire ou ta propre image. Les thèmes intégrés appliquent leur couleur
+d’accent aux commandes. Tu peux ensuite choisir ta propre couleur.
+Sur l’accueil, clique sur les points ou les flèches sous le décor.
+Les flèches gauche et droite du clavier changent également de thème
+sur l’accueil et dans Style, hors navigation par Tab.
+Survole une vignette pour voir son animation quand le fond animé est activé.
+Pour annuler un clic dans le menu, relâche le bouton hors de la commande.
+Les tests actifs continuent à enregistrer les pressions immédiatement.
+Tu peux désactiver séparément l’animation et le logo au démarrage. Un clic
+permet de passer le logo. Redimensionne la fenêtre par ses bords ou appuie
+sur F11 en dehors d’une mesure pour entrer en plein écran ou en sortir.
+
+Les fonds personnels sont des images locales PNG, JPEG ou BMP dans la limite de
+60 Mio et 64 mégapixels. L’image est recadrée au centre sur tout le menu.
+L’application garde son chemin. Si tu déplaces le fichier, importe-le à nouveau.
+Retirer une image du menu laisse le fichier d’origine intact.
+
+Le thème, le chemin du fond, la couleur, les options d’animation, le plein écran,
+la taille de la fenêtre, la fréquence choisie, la distance du test DPI et le seuil
+de doubles clics sont mémorisés dans ce fichier local
+%LOCALAPPDATA%\ObsidianSouris\preferences-v5.txt
+
+TESTS AVANCÉS
+
+Ouvre « Avancés », choisis un test et lance-le avec Entrée. Les tests de boutons
+et de doubles clics suivent la première souris utilisée pour une action mesurée.
+Pour éviter une annulation, reste dans la fenêtre et évite le bouton « Annuler ».
+Appuie sur Espace pour terminer et ajouter le résultat à l’historique.
+
+Boutons et molette — Teste les boutons gauche, droit, central et les deux
+boutons latéraux. Essaie les deux sens de défilement et, si la souris le permet,
+le défilement horizontal. Un cran correspond à 120 unités de défilement.
+
+Doubles clics — Choisis un seuil de 20, 40 ou 60 ms. Fais des clics simples et
+espacés. Une alerte signale un délai inférieur ou égal au seuil entre un
+relâchement et la prochaine pression du même bouton. La mesure utilise l’heure
+de lecture des événements par le programme. Plusieurs événements groupés par
+Windows peuvent donc apparaître simultanés. Répète le test avant de conclure
+à un défaut du bouton.
+
+Trajectoire — Fais des lignes ou des cercles. La première souris déplacée
+déclenche la mesure pour 10 secondes, pauses comprises. Le tracé se redimensionne
+automatiquement. Les coordonnées sont exprimées en pas du capteur. Le dessin
+est échantillonné pour l’affichage. Les compteurs utilisent tous les mouvements
+retenus. Espace permet de finir plus tôt. Le bilan conserve les chiffres.
+
+AUTRES TESTS
+
+DPI réels — Choisis une distance, puis aligne le capteur sur un repère du tapis
+à côté d’une règle. Appuie sur Espace. Déplace la souris horizontalement de la
+distance choisie sans la tourner ni la soulever. Immobilise-la puis appuie de
+nouveau sur Espace. Le nombre de pas horizontaux divisé par la distance en pouces
+donne une estimation. Un trajet de 20 cm réduit l’effet des erreurs de placement.
+
+Vitesse de clic — Le premier clic gauche dans la zone démarre le chrono de 5 s.
+Réflexes — Attends la couleur verte. Le résultat moyen de cinq essais inclut le
+délai d’affichage, le traitement des entrées et ton temps de réaction.
+Précision — Touche 15 cibles. Le pourcentage indique la part des clics réussis
+dans la zone de jeu. Le chrono démarre lors du premier affichage de la cible.
+
+MON PC
+
+Les relevés du tableau de bord se font environ toutes les deux secondes, tant
+que l’onglet est affiché. La charge CPU nécessite deux relevés. Le disque indique
+le pourcentage de stockage occupé sur le volume Windows. La mémoire vive et la
+mémoire vidéo sont affichées en Gio. Le GPU est celui de l’écran principal.
+
+La température GPU dépend du pilote Windows. La charge GPU vient de NVIDIA
+si une seule carte NVIDIA est identifiée, sinon des compteurs Windows du moteur
+le plus occupé. La mémoire vidéo est affichée quand le pilote NVIDIA la fournit.
+Pour la température CPU, Obsidian consulte les sondes de Libre Hardware Monitor
+ou Open Hardware Monitor si l’un de ces outils publie ses capteurs par WMI.
+Obsidian ne charge aucun pilote de capteurs. Une donnée absente s’affiche sous
+forme de tiret ou de mention « Indisponible ».
+
+HISTORIQUE
+
+Les 100 derniers résultats restent en mémoire jusqu’à la fermeture du logiciel.
+Clique sur une ligne pour en copier le détail. Pour les conserver, utilise
+« Exporter en CSV » avant de fermer. Le fichier est créé à l’endroit choisi.
+L’export inclut le nom de la souris et les scores. Il exclut les relevés du PC.
+
+RACCOURCIS
+
+Entrée démarre le test. Tab et Maj + Tab changent de commande.
+Échap annule ou revient à l’accueil. Ctrl + C copie le bilan affiché.
+Espace termine un test avancé en cours. F11 bascule le plein écran hors mesure.

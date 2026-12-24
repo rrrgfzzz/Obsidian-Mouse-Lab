@@ -1,0 +1,147 @@
+OBSIDIAN MOUSE LAB    /    ENGLISH GUIDE
+Windows 11 x64  •  .NET Framework 4.8  •  French interface
+
+Extract the ZIP and open Obsidian.exe. The app runs offline without an
+installer or administrator access. The executable is unsigned. The C# source,
+build script and tests are available at
+https://github.com/rrrgfzzz/Obsidian-Mouse-Lab
+
+YOUR FIRST POLLING RATE TEST  /  FRÉQUENCE
+
+1. Set the polling rate in the mouse manufacturer's software. If necessary,
+   check the settings for the receiver and the current connection mode.
+2. Move your mouse over the home screen and check the device name at the top.
+   A wireless receiver name such as "4K NRF Dongle" is normal.
+3. Under Cible (target), select 1K, 2K, 4K or 8K to match the setting.
+   Choosing 4K draws a reference at 4,000 Hz. It leaves the hardware unchanged.
+4. Choose 5 or 15 seconds under Durée (duration). Click Lancer le test or
+   press Enter. After the two-second countdown, move the mouse to begin.
+5. Keep the window in front and move in quick, steady circles throughout
+   the run. The pointer can reach the screen edge. Esc cancels the test.
+6. Hover over the chart to inspect individual intervals. Press Ctrl+C to
+   copy the summary. To keep several runs, export them from Historique.
+
+READING THE RESULTS
+
+Windows Raw Input supplies relative movement reports. The first mouse
+moved during the measurement is the one tracked. Keep other mice still.
+Pauses are included. The test cannot measure USB traffic on the wire or
+input latency inside a game.
+
+Moyenne (average) divides the movement report count by the full duration.
+For example, 19,560 reports over five seconds give 3,912 Hz. The live rate
+uses up to 500 ms of recent movement. Meilleure seconde (best second) is
+the busiest one-second window, evaluated in 100 ms steps. The median uses
+the rates of all 100 ms intervals.
+
+Stabilité (stability) scores the share of 100 ms intervals within 5% of
+the target. At 4K, 380 through 420 reports in an interval qualify. If 49
+out of 50 intervals qualify, the score is 98/100. This describes how evenly
+the counts match the target. It cannot establish exact USB packet spacing.
+
+Windows can deliver several events together. Those events share a read
+timestamp and can shift counts between neighboring intervals. Decimal
+places show the calculation's precision. Actual timing accuracy varies.
+The copied summary includes the largest batch when applicable.
+
+If results are low, check the selected device and the rate set in the
+manufacturer's software. Repeat three 15-second runs at the same DPI
+with continuous motion. Compare the averages, pauses and graph. A low
+average by itself cannot diagnose a faulty mouse.
+
+COMPARING SETTINGS  /  AVANCÉS
+
+Open Comparateur de fréquences. Configure a supported rate in the mouse
+software and run its matching row. Click Comparer after each run and repeat
+with the other rates. The table keeps the latest result per target for the
+active mouse in this session. Device changes can clear the comparison table.
+Your session results remain in Historique.
+
+DEVICE INFORMATION  /  MOUSE LAB
+
+Suivi auto follows the last mouse used in the window. Click the name or
+tracking button to select a specific interface for Mouse Lab. Unplug the
+device or select Suivi automatique to return to automatic tracking.
+This selection applies only to Mouse Lab. Some keyboards also expose a
+mouse interface. Move the mouse to identify the correct entry.
+
+Renommer saves a friendly name. Clear it and confirm to restore the
+Windows name. Modifier le surnom on the home screen is temporary. Neither
+action changes Windows settings. Two mice sharing a receiver may appear
+as one device. A different USB port or a switch to wired mode may require
+a new nickname.
+
+The 2D diagram lights up for left, right, middle and two side buttons.
+Molette displays vertical and horizontal wheel totals. Brief events stay
+visible for about 0.2 seconds. Clicks in the interface may also be counted.
+Remettre à zéro resets the displayed device's counters. Disconnecting it
+also resets them. Live polling uses ten complete 50 ms intervals. A still
+mouse can show 0 Hz.
+
+OTHER TESTS  /  TESTS
+
+DPI réels — Select a distance. Align the sensor with a mark next to a
+ruler. Press Space, slide the mouse horizontally by that distance without
+lifting or turning it, stop, and press Space again. The estimate divides
+horizontal counts by distance in inches. A 20 cm run reduces the effect
+of small alignment errors.
+
+Vitesse de clic — The first left click inside the test area starts five
+seconds of counting. Use one mouse throughout.
+Réflexes — Wait for green, then click. The five-trial average includes
+display and input processing time as well as your response.
+Précision — Hit 15 targets. Accuracy is the share of successful clicks
+inside the play area. Timing starts when the first target appears.
+
+ADVANCED TESTS  /  AVANCÉS
+
+Select a test and press Enter. Stay inside the window and avoid Annuler
+(cancel). Press Space to finish early and save a result where supported.
+
+Boutons et molette — Test five buttons and both scroll directions.
+Try horizontal scrolling if supported. One wheel step equals 120 units.
+Doubles clics — Choose a threshold of 20, 40 or 60 ms. Make deliberate
+single clicks with pauses. An alert means a button was pressed again
+within the threshold after release. Windows can batch events, so repeat
+the test before drawing conclusions about a switch.
+Trajectoire — Draw lines or circles for ten seconds. The path scales to
+fit the view. Coordinates are sensor counts. The drawing is sampled while
+the counters include all accepted movements. The summary keeps the numbers.
+
+SYSTEM MONITORING  /  MON PC
+
+The dashboard samples about every two seconds while visible. CPU usage
+needs two readings. Disk usage is the occupied share of the Windows volume.
+The GPU belongs to the primary display. GPU temperature and video memory
+depend on driver support. CPU temperature requires compatible sensors
+published over WMI by Libre Hardware Monitor or Open Hardware Monitor.
+Obsidian installs no sensor driver. A dash or Indisponible means unavailable.
+
+Open Détails in Mouse Lab or Mon PC to see Obsidian's CPU usage, working
+set and private committed memory. CPU usage is normalized across logical
+processors. These figures do not measure electrical power. Charts keep
+60 readings. Sampling pauses during tests and while minimized.
+
+APPEARANCE  /  STYLE
+
+Select a built-in theme or a local PNG, JPEG or BMP up to 60 MiB and
+64 megapixels. The image is cropped to fill the home screen. Import it
+again if the file moves. Removing the background leaves the original
+file intact. Use the arrow keys to browse themes, F11 for full screen
+and Ctrl+0 to restore the compact layout outside a test. You can turn
+off animations and the startup logo separately.
+
+HISTORY AND PRIVACY  /  HISTORIQUE
+
+The last 100 results stay in memory until you quit. Click a row to copy
+it or choose Exporter en CSV to save results. The CSV includes mouse
+names and scores. Check these before sharing. PC readings are excluded.
+Settings, the background path and saved nicknames stay on your computer
+under %LOCALAPPDATA%\ObsidianSouris.
+
+SHORTCUTS
+
+Enter starts a test. Tab and Shift+Tab move between controls.
+Esc cancels or returns home. Ctrl+C copies the current result.
+Space controls the DPI run and ends supported advanced tests.
+F11 toggles full screen and Ctrl+0 restores the compact view.

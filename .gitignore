@@ -1,0 +1,9 @@
+/build/
+.vs/
+*.user
+*.suo
+*.pdb
+*.csv
+preferences-v*.txt*
+Thumbs.db
+Desktop.ini
