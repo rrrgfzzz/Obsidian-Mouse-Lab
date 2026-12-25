@@ -33,6 +33,7 @@ namespace TestSouris
         internal long Dx, Dy;
         internal static readonly long F = Stopwatch.Frequency;
         internal static readonly CultureInfo Fr = CultureInfo.GetCultureInfo("fr-FR");
+        internal static readonly CultureInfo En = CultureInfo.InvariantCulture;
         internal readonly int[] Tranches;
         internal readonly long Pret;
         internal long Debut { get; private set; }
@@ -106,8 +107,13 @@ namespace TestSouris
             var valeurs=new int[n]; Array.Copy(Tranches,valeurs,n);Array.Sort(valeurs);
             return (valeurs[n/2]+valeurs[(n-1)/2])*5.0;
         }
-        internal string Bilan()
+        internal string Bilan(bool anglais=false)
         {
+            if(anglais)return String.Format(En, "Mouse test • Windows Raw Input • {0} s\r\n" +
+                "Average: {1:N2} Hz\r\nBest second: {2:N0} Hz\r\n" +
+                "Movement reports: {3:N0}\r\n100 ms windows without movement: {4}/{5}\r\n" +
+                "Comparison target: {6:N0} Hz", Duree, Moyenne, Meilleure(N), Total, Pauses(), N, Cible)
+                + "\r\nMedian per 100 ms   "+Mediane(N).ToString("N0",En)+" Hz\r\nStability (±5% of target)   "+Stabilite+"/100" + (PlusGrandLot>1?"\r\nLargest batch of movements read at once   "+PlusGrandLot:"") + (Autres == 0 ? "" : "\r\nMovements from another mouse excluded.");
             return String.Format(Fr, "Test souris • Windows Raw Input • {0} s\r\n" +
                 "Moyenne : {1:N2} Hz\r\nMeilleure seconde : {2:N0} Hz\r\n" +
                 "Rapports de mouvement : {3:N0}\r\nTranches de 100 ms sans mouvement : {4}/{5}\r\n" +

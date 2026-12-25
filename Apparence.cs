@@ -12,7 +12,7 @@ namespace TestSouris
         int theme=4;
         Color accent=Col(0x68efd0);
         static readonly Color[] nuances={Col(0xf3f3f5),Col(0x82e0ff),Col(0x81edbd),Col(0xb598ff),Col(0xff97c6),Col(0xff875d),Col(0xf7de6d)};
-        static readonly string[] fonds={"Obsidian","Flux","Éclipse","Mon image","Boréale","Rétro","Lunaire"};
+        static readonly string[] fonds={"Obsidian","Flux","Éclipse","Mon image","Boréale","Rétro","Lunaire","Sabre","Ange","Cristal","Éclat"};
         string chemin="",fichier,etatPrefs="";
         bool plein,pleinAuDepart,ouverture=true,demarre,transition,maxAvant;
         long lancement;
@@ -23,9 +23,17 @@ namespace TestSouris
         bool Intro { get{return lancement!=0;} }
         Color Encre {get{return (accent.R*299+accent.G*587+accent.B*114)>142000?fond:blanc;}}
         Color Ton {get{return accent.GetBrightness()<.41f?Color.FromArgb((accent.R+218)/2,(accent.G+228)/2,(accent.B+236)/2):accent;}}
-        static Size Compacte(Rectangle r){
-            double k=Math.Min(920.0/W,Math.Min((r.Width-32.0)/W,(r.Height-74.0)/H));
-            return new Size((int)Math.Round(W*k),(int)Math.Round(H*k));
+        const string FormatFenetre="ESPACE57",AncienFormatFenetre="COMPACT56";
+        static double Echelle(Rectangle r,double largeurMax,double margeLargeur,double margeHauteur){
+            return Math.Min(largeurMax/W,Math.Min((r.Width-margeLargeur)/W,(r.Height-margeHauteur)/H));
+        }
+        static Size Dimensions(Rectangle r,double k){return new Size((int)Math.Round(W*k),(int)Math.Round(H*k));}
+        static Size Compacte(Rectangle r){return Dimensions(r,Echelle(r,920.0,32.0,74.0));}
+        static Size TailleInitiale(Rectangle r){
+            double k=Echelle(r,1320.0,48.0,90.0);
+            double mini=Echelle(r,920.0,32.0,74.0);
+            if(k<mini)k=mini;
+            return Dimensions(r,k);
         }
         void Compacter(){
             var zone=Screen.FromControl(this).WorkingArea;
@@ -78,14 +86,19 @@ namespace TestSouris
                 if(!File.Exists(fichier)||new FileInfo(fichier).Length>20000)return;
                 string[] s=File.ReadAllLines(fichier,Encoding.UTF8);
                 if(s.Length<13||s[0]!="OBS4")return;
-                theme=Entier(s[1],0,6,4);
+                theme=Entier(s[1],0,10,4);
+                langue=s.Length>14?Entier(s[14],0,1,0):0;
                 accent=Col(Entier(s[2],0,16777215,0xf3f3f5));
                 anime=s[3]=="1";ouverture=s[4]=="1";choix=Entier(s[5],0,3,2);
                 cm=Entier(s[6],0,3,1);indiceSeuil=Entier(s[7],0,2,1);
-                bool nouvelleTaille=s.Length>13&&s[13]=="COMPACT56";
+                bool ancienne=s.Length>13&&s[13]==AncienFormatFenetre;
+                bool nouvelleTaille=s.Length>13&&(s[13]==AncienFormatFenetre||s[13]==FormatFenetre);
                 pleinAuDepart=nouvelleTaille&&s[8]=="1";
                 fenetre=new Size(Entier(s[9],640,16384,0),Entier(s[10],360,16384,0));
                 if(!nouvelleTaille&&(fenetre.Width>920||fenetre.Height>532))fenetre=Size.Empty;
+                // Les anciennes préférences enregistrées au format compact par défaut
+                // s’ouvrent une fois dans la fenêtre plus spacieuse.
+                if(ancienne&&fenetre.Width<=920&&fenetre.Height<=532)fenetre=Size.Empty;
                 if(s[11]!=""&&!Photo(s[11])&&theme==3){theme=0;etatPrefs="Image introuvable. Thème Obsidian activé.";}
                 if(!anime)atmos.Stop();
             }catch(Exception){theme=0;etatPrefs="Réglages illisibles. Les valeurs par défaut restent disponibles.";}
@@ -95,7 +108,7 @@ namespace TestSouris
             try{
                 Directory.CreateDirectory(Path.GetDirectoryName(fichier));
                 string[] data={"OBS4",theme.ToString(),(accent.ToArgb()&0xffffff).ToString(),anime?"1":"0",ouverture?"1":"0",
-                    choix.ToString(),cm.ToString(),indiceSeuil.ToString(),plein?"1":"0",fenetre.Width.ToString(),fenetre.Height.ToString(),chemin,"END","COMPACT56"};
+                    choix.ToString(),cm.ToString(),indiceSeuil.ToString(),plein?"1":"0",fenetre.Width.ToString(),fenetre.Height.ToString(),chemin,"END",FormatFenetre,langue.ToString()};
                 File.WriteAllLines(fichier,data,new UTF8Encoding(false));
                 etatPrefs="Préférences enregistrées sur ce PC.";
             }catch(Exception){etatPrefs="Enregistrement impossible. Tes réglages restent actifs pour cette session.";}
@@ -120,16 +133,16 @@ namespace TestSouris
             }catch(Exception){return false;}
         }
         void OuvrirImage(){
-            using(var choixFichier=new OpenFileDialog{Title="Choisir le fond du menu",Filter="Images locales|*.png;*.jpg;*.jpeg;*.bmp",Multiselect=false,CheckFileExists=true}){
+            using(var choixFichier=new OpenFileDialog{Title=L("Choisir le fond du menu","Choose the menu background"),Filter=L("Images locales|*.png;*.jpg;*.jpeg;*.bmp","Local images|*.png;*.jpg;*.jpeg;*.bmp"),Multiselect=false,CheckFileExists=true}){
                 if(choixFichier.ShowDialog(this)!=DialogResult.OK)return;
                 if(!Photo(choixFichier.FileName)){etatPrefs="Choisis un PNG, JPEG ou BMP local de moins de 60 Mo et 64 mégapixels.";return;}
                 theme=3;Sauver();
             }
         }
         void Personnaliser(int id){
-            if(id>=66&&id<=68||id>=60&&id<=62){
-                theme=id>=66?id-62:id-60;accent=Ambiance;
-            }
+            int themeChoisi=-1;
+            for(int k=0;k<ordre.Length;k++)if(IdTheme(ordre[k])==id)themeChoisi=ordre[k];
+            if(themeChoisi>=0){theme=themeChoisi;accent=Ambiance;}
             else if(id==63){if(photo==null){OuvrirImage();return;}theme=3;}
             else if(id==64){OuvrirImage();return;}
             else if(id==65){chemin="";if(photo!=null)photo.Dispose();photo=null;if(theme==3)theme=0;}
@@ -152,8 +165,8 @@ namespace TestSouris
             Trait(395,413,589,413,bord,2);Trait(395,413,395+194*(float)Math.Min(1,t/1.05),413,Ton,2);
             Texte("Cliquer pour passer",492,618,14,gris,0,1);
         }
-        readonly Bitmap[] fondsFixes=new Bitmap[17];
-        void Couche(int index,int x,int y,int w,int h,Action dessiner){
+        readonly Bitmap[] fondsFixes=new Bitmap[32];
+        Bitmap ConstruireCouche(int index,int x,int y,int w,int h,Action dessiner){
             Bitmap cache=fondsFixes[index];
             if(cache==null){
                 cache=new Bitmap(w,h,PixelFormat.Format32bppPArgb);
@@ -166,7 +179,10 @@ namespace TestSouris
                 }finally{g=sortie;}
                 fondsFixes[index]=cache;
             }
-            g.DrawImage(cache,x,y,w,h);
+            return cache;
+        }
+        void Couche(int index,int x,int y,int w,int h,Action dessiner){
+            g.DrawImage(ConstruireCouche(index,x,y,w,h,dessiner),x,y,w,h);
         }
         void Halo(float x,float y,float a,float b,Color c){
             using(var contour=new GraphicsPath()){
@@ -177,10 +193,11 @@ namespace TestSouris
             }
         }
         readonly PointF[] pointsFlux=new PointF[65];
-        void Paysage(int id,double t){
+        // Décor fixe du paysage (sans les étoiles animées), mis en cache par Couche.
+        void PaysageDecor(int id){
             Color lumiere=id==4?Col(0x5dffe1):id==5?Col(0xff8664):Col(0xe4bbff);
             Color ciel=id==4?Col(0x205486):id==5?Col(0x92236b):Col(0x5246a5);
-            Couche(10+id,550,84,504,345,delegate{
+            {
                 using(var sky=new LinearGradientBrush(new Point(0,83),new Point(0,328),Col(0x08091d),id==4?Col(0x297583):id==5?Col(0xf45176):Col(0xbd85bf)))
                     g.FillRectangle(sky,550,84,504,242);
                 Halo(801,254,248,172,Color.FromArgb(156,ciel));
@@ -258,17 +275,30 @@ namespace TestSouris
                     using(var b=new LinearGradientBrush(new Point(x-1,0),new Point(x+129,0),i==0?Color.FromArgb(115,fond):Color.FromArgb(0,fond),i==0?Color.FromArgb(0,fond):Color.FromArgb(115,fond)))
                         g.FillRectangle(b,x,84,128,345);
                 }
-                using(var b=new LinearGradientBrush(new Point(0,345),new Point(0,429),Color.FromArgb(0,fond),Color.FromArgb(173,fond)))g.FillRectangle(b,550,346,504,83);
-            });
+                                using(var b=new LinearGradientBrush(new Point(0,345),new Point(0,429),Color.FromArgb(0,fond),Color.FromArgb(173,fond)))g.FillRectangle(b,550,346,504,83);
+            }
+        }
+        // Étoiles animées, dessinées en coordonnées logiques (cx=800, cy=254, z=1)
+        // ou directement en pixels fenêtre (cx=w/2, cy=h/2, z=zoom).
+        void PaysageEtoiles(int theme,double t,float cx,float cy,float z){
+            Color lumiere=theme==4?Col(0x5dffe1):theme==5?Col(0xff8664):Col(0xe4bbff);
             for(int i=0;i<36;i++){
                 double phase=i*7.71+t*(.4+i%4*.2);
-                float x=607+i*127%378+(float)Math.Sin(phase)*6,y=112+i*47%187+(float)Math.Cos(phase)*9;
-                Rond(x,y,i%6==0?1.9f:1,Color.FromArgb((int)(108+104*Math.Sin(phase)),lumiere));
+                float lx=607+i*127%378+(float)Math.Sin(phase)*6,ly=112+i*47%187+(float)Math.Cos(phase)*9;
+                Rond(cx+z*(lx-800),cy+z*(ly-254),(i%6==0?1.9f:1)*z,Color.FromArgb((int)(108+104*Math.Sin(phase)),lumiere));
                 if(i%4==0){
                     float u=810+(float)Math.Sin(phase)*50;
-                    Trait(u,327+i*2,u+14,327+i*2,Color.FromArgb((int)(76+74*Math.Cos(phase)),lumiere),1.4f);
+                    float ux=cx+z*(u-800),uy=cy+z*(327+i*2-254);
+                    Trait(ux,uy,ux+14*z,uy,Color.FromArgb((int)(76+74*Math.Cos(phase)),lumiere),1.4f*z);
                 }
             }
+        }
+        internal Bitmap PaysageFixe(int theme){
+            return ConstruireCouche(10+theme,550,84,504,345,delegate{PaysageDecor(theme);});
+        }
+        void Paysage(int id,double t){
+            Couche(10+id,550,84,504,345,delegate{PaysageDecor(id);});
+            PaysageEtoiles(id,t,800,254,1);
         }
         void Fond(int cible,double t,bool miniature){
             if(cible>=4){Paysage(cible,t);return;}

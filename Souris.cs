@@ -136,7 +136,7 @@ namespace TestSouris
         Modele Affiche {
             get {
                 if(fini&&resultats.Count>0)return resultats[0].souris??new Modele("Modèle non identifié","","Nom indisponible");
-                IntPtr h=page==Lab?CibleLab:actif&&testSource!=IntPtr.Zero?testSource:active;
+                IntPtr h=page==BilanScore?sourceScore:page==Lab?CibleLab:actif&&testSource!=IntPtr.Zero?testSource:active;
                 Modele nom;
                 if(h!=IntPtr.Zero&&cache.TryGetValue(h,out nom))return nom;
                 return h==IntPtr.Zero?new Modele("Bouge ta souris","","En attente d’un mouvement"):new Modele("Identification…","","Lecture du nom Windows");
@@ -151,8 +151,11 @@ namespace TestSouris
                     if(no!=generation)return;
                     recherches.Remove(h);cache[h]=a;RetrouverProfil(h,a);
                     if(page==Lab&&active==IntPtr.Zero&&!Profils.Clavier(a.Nom))active=h;
+                    if(!actif&&h==active)ChargerReglages(a);
                     if(page==Lab&&listeLab&&!appareils.Contains(h))appareils.Add(h);
-                    foreach(Resultat r in resultats)if(r.generation==no&&r.source==h&&r.souris==null)r.souris=a;
+                    bool maj=false;
+                    foreach(Resultat r in resultats)if(r.generation==no&&r.source==h&&r.souris==null){r.souris=a;maj=true;}
+                    if(maj)historique.Sauver(resultats);
                     Invalidate();
                 });}catch(InvalidOperationException){}
             });
@@ -165,16 +168,16 @@ namespace TestSouris
         void Surnom(){
             Modele a;
             if(selection==IntPtr.Zero||!cache.TryGetValue(selection,out a))return;
-            using(var f=new Form{Text="Nom de la souris",BackColor=fond,ForeColor=blanc,
+            using(var f=new Form{Text=L("Nom de la souris","Mouse name"),BackColor=fond,ForeColor=blanc,
                 StartPosition=FormStartPosition.CenterParent,FormBorderStyle=FormBorderStyle.FixedDialog,
                 ClientSize=new System.Drawing.Size(444,202),MinimizeBox=false,MaximizeBox=false,ShowInTaskbar=false})
             using(var police=new System.Drawing.Font("Segoe UI",10)){
                 f.Font=police;
                 var titre=new Label{Text=a.Nom,Left=20,Top=16,Width=400,Height=25,AutoEllipsis=true};
                 var zone=new TextBox{Left=20,Top=53,Width=400,MaxLength=44,Text=surnoms.ContainsKey(selection)?surnoms[selection]:""};
-                var aide=new Label{Text=page==Lab?"Nom mémorisé sur ce PC. Laisse vide pour retrouver le nom Windows.":"Surnom pour cette session. Laisse vide pour retrouver le nom Windows.",Left=20,Top=88,Width=400,Height=48,ForeColor=gris};
-                var ok=new Button{Text="Enregistrer",Left=286,Top=146,Width=135,Height=38,BackColor=blanc,ForeColor=fond,FlatStyle=FlatStyle.Flat,DialogResult=DialogResult.OK};
-                var non=new Button{Text="Annuler",Left=152,Top=146,Width=120,Height=38,BackColor=panneau,ForeColor=blanc,FlatStyle=FlatStyle.Flat,DialogResult=DialogResult.Cancel};
+                var aide=new Label{Text=page==Lab?L("Nom mémorisé sur ce PC. Laisse vide pour retrouver le nom Windows.","Name saved on this PC. Leave empty to restore the Windows name."):L("Surnom pour cette session. Laisse vide pour retrouver le nom Windows.","Nickname for this session. Leave empty to restore the Windows name."),Left=20,Top=88,Width=400,Height=48,ForeColor=gris};
+                var ok=new Button{Text=L("Enregistrer","Save"),Left=286,Top=146,Width=135,Height=38,BackColor=blanc,ForeColor=fond,FlatStyle=FlatStyle.Flat,DialogResult=DialogResult.OK};
+                var non=new Button{Text=L("Annuler","Cancel"),Left=152,Top=146,Width=120,Height=38,BackColor=panneau,ForeColor=blanc,FlatStyle=FlatStyle.Flat,DialogResult=DialogResult.Cancel};
                 f.Controls.AddRange(new Control[]{titre,zone,aide,ok,non});f.AcceptButton=ok;f.CancelButton=non;
                 f.ActiveControl=zone;
                 try{
@@ -189,8 +192,11 @@ namespace TestSouris
         }
         void Observer(IntPtr id){
             if(id==IntPtr.Zero)return;
+            if(page==BilanScore&&sourceScore==IntPtr.Zero){sourceScore=id;Invalidate();}
             if(active!=id){
                 active=id;Identifier(id);
+                Modele a;
+                if(!actif&&cache.TryGetValue(id,out a))ChargerReglages(a);
                 if(!actif&&page!=Lab)Invalidate();
             }
             if(actif&&(page==Dpi||page==Hz||ModeAvance)&&m!=null&&m.Demarree&&testSource!=m.Souris){

@@ -133,29 +133,72 @@ namespace TestSouris
             var b=image.LockBits(new Rectangle(0,0,W,H),ImageLockMode.WriteOnly,PixelFormat.Format32bppPArgb);
             try{Marshal.Copy(pixels,0,b.Scan0,pixels.Length);}finally{image.UnlockBits(b);}
         }
+        Bitmap decorFenetre,sceneFenetre;
+        int decorL,decorH,sceneL,sceneH;
+        bool sceneAJour;
+        void Decor(){
+            if(decor!=null)return;
+            decor=new Bitmap(765,680,PixelFormat.Format32bppPArgb);
+            using(var cg=Graphics.FromImage(decor)){
+                cg.TranslateTransform(-315,0);
+                using(var path=new GraphicsPath()){
+                    path.AddEllipse(331,-117,830,733);
+                    using(var halo=new PathGradientBrush(path)){
+                        halo.CenterColor=Color.FromArgb(95,83,89,101);halo.SurroundColors=new[]{Color.FromArgb(0,20,20,24)};
+                        cg.FillPath(halo,path);
+                    }
+                }
+                using(var b=new SolidBrush(Color.FromArgb(28,255,255,255)))
+                    for(int x=543;x<1043;x+=18)for(int y=95;y<417;y+=18)cg.FillRectangle(b,x,y,1,1);
+            }
+        }
         internal void Peindre(Graphics g,double t,bool anime){
-            if(derniere<0||(anime&&Math.Abs(t-derniere)>=.013)){Dessiner(t);derniere=t;}
-            if(decor==null){
-                decor=new Bitmap(765,680,PixelFormat.Format32bppPArgb);
-                using(var cg=Graphics.FromImage(decor)){
-                    cg.TranslateTransform(-315,0);
-            using(var path=new GraphicsPath()){
-                path.AddEllipse(331,-117,830,733);
-                using(var halo=new PathGradientBrush(path)){
-                    halo.CenterColor=Color.FromArgb(95,83,89,101);halo.SurroundColors=new[]{Color.FromArgb(0,20,20,24)};
-                    cg.FillPath(halo,path);
-                }
-            }
-            using(var b=new SolidBrush(Color.FromArgb(28,255,255,255)))
-                for(int x=543;x<1043;x+=18)for(int y=95;y<417;y+=18)cg.FillRectangle(b,x,y,1,1);
-
-                }
-            }
+            if(derniere<0||(anime&&Math.Abs(t-derniere)>=.11)){Dessiner(t);derniere=t;}
+            Decor();
             g.DrawImage(decor,315,0,765,680);
             var old=g.InterpolationMode;
-            g.InterpolationMode=InterpolationMode.Bilinear;
+            g.InterpolationMode=InterpolationMode.HighQualityBilinear;
             g.DrawImage(image,592,104,412,296);g.InterpolationMode=old;
         }
-        public void Dispose(){image.Dispose();if(decor!=null)decor.Dispose();}
+        // Rendu direct à la taille de la fenêtre : décor fixe et tube sont mis à
+        // l’échelle une seule fois, puis recopiés sans mélange alpha.
+        internal void PeindreFenetre(Graphics c,int w,int h,double t,bool anime){
+            bool maj=derniere<0||(anime&&Math.Abs(t-derniere)>=.11);
+            if(maj){Dessiner(t);derniere=t;}
+            float z=Math.Max(w/485f,h/324f);
+            if(decorFenetre==null||decorL!=w||decorH!=h){
+                Decor();
+                if(decorFenetre!=null)decorFenetre.Dispose();
+                decorFenetre=new Bitmap(w,h,PixelFormat.Format32bppPArgb);
+                using(var dg=Graphics.FromImage(decorFenetre)){
+                    dg.InterpolationMode=InterpolationMode.HighQualityBilinear;
+                    dg.TranslateTransform(w*.5f,h*.5f);dg.ScaleTransform(z,z);dg.TranslateTransform(-800,-254);
+                    dg.DrawImage(decor,315,0,765,680);
+                }
+                decorL=w;decorH=h;sceneAJour=false;
+            }
+            if(sceneFenetre==null||sceneL!=w||sceneH!=h){
+                if(sceneFenetre!=null)sceneFenetre.Dispose();
+                sceneFenetre=new Bitmap(w,h,PixelFormat.Format32bppPArgb);
+                sceneL=w;sceneH=h;sceneAJour=false;
+            }
+            // Scène opaque complète (décor + tube), recomposée seulement quand le
+            // tube change ; les images intermédiaires la copient telle quelle.
+            if(maj||!sceneAJour){
+                using(var sg=Graphics.FromImage(sceneFenetre)){
+                    // Fond opaque d’abord (#0a0a0c) : le décor et le tube ont de l’alpha.
+                    sg.Clear(Color.FromArgb(255,10,10,12));
+                    sg.DrawImageUnscaled(decorFenetre,0,0);
+                    sg.InterpolationMode=InterpolationMode.HighQualityBilinear;
+                    sg.DrawImage(image,w*.5f+z*(592-800),h*.5f+z*(104-254),412*z,296*z);
+                }
+                sceneAJour=true;
+            }
+            var mode=c.CompositingMode;
+            c.CompositingMode=CompositingMode.SourceCopy;
+            c.DrawImageUnscaled(sceneFenetre,0,0);
+            c.CompositingMode=mode;
+        }
+        public void Dispose(){image.Dispose();if(decor!=null)decor.Dispose();if(decorFenetre!=null)decorFenetre.Dispose();if(sceneFenetre!=null)sceneFenetre.Dispose();}
     }
 }

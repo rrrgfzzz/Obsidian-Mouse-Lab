@@ -2,8 +2,50 @@ OBSIDIAN MOUSE LAB    /    GUIDE FRANÇAIS
 Test de souris et suivi des performances pour Windows 11 x64
 
 Extrais l’archive et ouvre Obsidian.exe. Le programme fonctionne en local,
-sans installation, sans musique et sans droits administrateur. Le code C#
-est disponible dans le dépôt du projet. La version distribuée est sans signature numérique.
+sans installation, sans musique et sans droits administrateur. La version portable est
+sans signature numérique. Le code est fourni dans l’archive Sources.
+
+MOUSE SCORE
+
+Dans « Score », fais les trois tests avec la même souris, sans la débrancher.
+La note sur 100 reprend le dernier essai de chaque test de la session.
+
+1. Fréquence (50 %). Mesure la part des tranches de 100 ms à ±5 % de la cible.
+2. DPI réels (25 %). Saisis les DPI réglés dans le logiciel de ta souris.
+   Mesure un trajet horizontal, idéalement de 20 cm. La fidélité vaut 100
+   moins l’écart relatif en pourcentage, avec un minimum de zéro.
+3. Doubles clics (25 %). Fais au moins 20 clics simples et espacés sur le
+   même bouton. Termine avec Espace. Le calcul utilise la part des intervalles
+   sans alerte. Conserve le même seuil pour comparer tes essais.
+
+La note dépend du geste et des réglages. Elle ne diagnostique pas une panne.
+Dans « Score », Ctrl + S exporte une carte PNG, même avec un bilan partiel.
+Le nom est masqué par défaut dans ce PNG. « Vie privée » permet de vider
+l’historique enregistré et le score sans supprimer les fichiers exportés.
+
+PROGRESSION DES SCORES
+
+Quand les trois tests valides concernent la même souris, le score complet
+est ajouté à « Progression » à la fin du test. Ouvre cette page depuis le
+bouton « Progression » de l’écran Score. Elle affiche le dernier score, le
+meilleur, la moyenne des cinq derniers, l’évolution et une courbe des
+30 derniers scores. Si la souris active possède des scores enregistrés, la
+page suit cette souris ; sinon elle montre tous les scores complets du PC.
+Un score identique au précédent n’est pas ajouté deux fois. Les 60 derniers
+scores complets restent dans l’historique local.
+
+RÉGLAGES PAR SOURIS
+
+La cible de fréquence, la distance du test DPI, les DPI de référence et le
+seuil de doubles clics sont mémorisés pour chaque souris reconnue. Ils sont
+enregistrés à chaque changement et rappelés quand la souris redevient active,
+hors test. La durée 5 s / 15 s et les options d’affichage restent communes.
+
+AIDE (F1)
+
+Appuie sur F1 sur n’importe quel écran, hors test, pour ouvrir l’aide de la
+page courante. F1 ou Échap la referme ; un clic à côté la ferme aussi. Le
+bouton « Fermer » reste accessible au clavier avec Tab et Entrée.
 
 FRÉQUENCE
 
@@ -17,7 +59,8 @@ Fais des cercles rapides et réguliers. Le mode long réduit l’influence d’u
 seul rapport sur la moyenne, à condition de rester en mouvement.
 Le test compte les rapports de mouvement reçus par Windows Raw Input pour la
 première souris déplacée. Laisse la fenêtre au premier plan. Le pointeur peut
-atteindre le bord de l’écran. Échap annule la mesure.
+atteindre le bord de l’écran. Le test et son résultat s’affichent en mode
+immersif (voir MODE TEST IMMERSIF). Échap annule la mesure.
 
 La courbe présente les rapports par tranches de 100 ms. Le taux en direct
 couvre jusqu’à 500 ms. La meilleure seconde est recalculée par pas de 100 ms.
@@ -56,19 +99,38 @@ FOND DU MENU
 
 Le thème de l’accueil couvre toute la fenêtre, y compris le volet de gauche
 et les cartes des tests. L’image est recadrée selon le format de la fenêtre.
+L’accueil s’intitule « Tests & scores » : la grande carte Fréquence et la
+carte Mouse Score sont en haut, les quatre tuiles DPI, clic, réflexes et
+précision en dessous.
 Les autres pages conservent leur fond sombre pour faciliter la lecture.
 
-FORMAT COMPACT
+MODE TEST IMMERSIF
 
-Au premier lancement sur un écran Full HD, l’accueil
-utilise une surface de 920 × 532 pixels, hors bordures et barre de titre.
-Une fenêtre plus petite conserve sa taille. Le thème et les
-réglages de test sont repris. Tu peux redimensionner la fenêtre à la main.
-Obsidian mémorise ensuite la taille choisie.
+Dès qu’un test démarre — les cinq tests rapides, les tests avancés ou la
+qualité du capteur — la barre latérale, l’en-tête et les cartes disparaissent.
+Le test occupe toute la fenêtre sur le décor du thème, assombri et teinté
+selon le test. Le grand chiffre, le chrono, la cible et une large courbe
+restent lisibles. En bas, seuls les raccourcis utiles sont rappelés : Échap
+annule ; Espace termine aussi les tests DPI, avancés et qualité.
+À la fin, le résultat s’affiche dans une grande carte. Copier, Recommencer
+et Retour sont proposés ; Mouse Score, Comparer ou DPI de réf. s’ajoutent
+quand ils s’appliquent. Échap ferme le résultat : il revient à l’accueil
+pour les tests rapides, à la liste Avancés pour les tests avancés et la
+qualité. Le décor reste fixe pendant la mesure pour rester fluide.
 
-Ctrl + 0 rétablit le format compact hors mesure. Dans une grande fenêtre,
-le bouton « Réduire le menu » en haut de l’accueil fait la même chose.
-F11 permet de basculer en plein écran et de revenir à la taille précédente.
+FENÊTRE ET FORMAT COMPACT
+
+Au premier lancement, la fenêtre s’ouvre dans un format spacieux adapté à
+l’écran, jusqu’à environ 1320 × 756 pixels, hors bordures et barre de titre.
+Une fenêtre plus petite conserve sa taille. Le thème et les réglages de test
+sont repris. Tu peux redimensionner la fenêtre à la main. Obsidian mémorise
+ensuite la taille choisie. Les anciennes préférences enregistrées en format
+compact 920 × 532 s’ouvrent une fois dans ce format spacieux.
+
+Ctrl + 0 rétablit le format compact hors mesure : environ 920 × 527 pixels.
+Dans une grande fenêtre, le bouton « Réduire le menu » en haut de l’accueil
+fait la même chose. F11 permet de basculer en plein écran et de revenir à la
+taille précédente.
 
 Appuie sur F11 pour utiliser la définition de ton écran. Sur un écran
 réglé en 1920 × 1080, l’interface occupe les 1920 × 1080 pixels.
@@ -153,9 +215,10 @@ Les animations du menu s’arrêtent pendant les tests.
 
 PERSONNALISATION
 
-Ouvre « Style » pour choisir Obsidian, Flux, Éclipse, Boréale, Rétro,
-Lunaire ou ta propre image. Les thèmes intégrés appliquent leur couleur
-d’accent aux commandes. Tu peux ensuite choisir ta propre couleur.
+Ouvre « Style » pour choisir parmi dix décors : Obsidian, Flux, Éclipse,
+Boréale, Rétro, Lunaire, Sabre, Ange, Cristal et Éclat, ou ta propre image.
+Les thèmes intégrés appliquent leur couleur d’accent aux commandes.
+Tu peux ensuite choisir ta propre couleur.
 Sur l’accueil, clique sur les points ou les flèches sous le décor.
 Les flèches gauche et droite du clavier changent également de thème
 sur l’accueil et dans Style, hors navigation par Tab.
@@ -171,9 +234,13 @@ Les fonds personnels sont des images locales PNG, JPEG ou BMP dans la limite de
 L’application garde son chemin. Si tu déplaces le fichier, importe-le à nouveau.
 Retirer une image du menu laisse le fichier d’origine intact.
 
+En bas de « Style », « Langue de l’interface » propose Français ou English.
+Le changement est immédiat et mémorisé dans les préférences ; l’aide et les
+nouveaux résultats suivent la langue choisie. Les anciens résultats de
+l’historique gardent le texte enregistré lors de leur test.
+
 Le thème, le chemin du fond, la couleur, les options d’animation, le plein écran,
-la taille de la fenêtre, la fréquence choisie, la distance du test DPI et le seuil
-de doubles clics sont mémorisés dans ce fichier local
+la taille de la fenêtre, la langue et les réglages communs sont mémorisés dans ce fichier local
 %LOCALAPPDATA%\ObsidianSouris\preferences-v5.txt
 
 TESTS AVANCÉS
@@ -199,6 +266,16 @@ déclenche la mesure pour 10 secondes, pauses comprises. Le tracé se redimensio
 automatiquement. Les coordonnées sont exprimées en pas du capteur. Le dessin
 est échantillonné pour l’affichage. Les compteurs utilisent tous les mouvements
 retenus. Espace permet de finir plus tôt. Le bilan conserve les chiffres.
+
+Qualité du capteur — Dure 12 secondes après le décompte et décrit le comportement
+du capteur. Le chrono démarre seul à la fin du décompte de 2 secondes : garde
+la souris immobile pendant les 3 premières secondes. Phase 1, 3 s immobile : le tremblement est l’excursion maximale
+en pas. Phase 2, 4 s en diagonale lente : le lissage donne la régularité du
+tracé sur 100 (part du trajet utile et des mouvements alignés). Phases 3 et 4,
+2,5 s d’allers-retours horizontaux lents puis rapides : l’accélération est le
+rapport entre la vitesse rapide et la vitesse lente, en pas par seconde.
+Les valeurs sont indicatives et ne diagnostiquent pas une panne. Espace
+termine le test plus tôt.
 
 AUTRES TESTS
 
@@ -231,13 +308,35 @@ forme de tiret ou de mention « Indisponible ».
 
 HISTORIQUE
 
-Les 100 derniers résultats restent en mémoire jusqu’à la fermeture du logiciel.
-Clique sur une ligne pour en copier le détail. Pour les conserver, utilise
-« Exporter en CSV » avant de fermer. Le fichier est créé à l’endroit choisi.
-L’export inclut le nom de la souris et les scores. Il exclut les relevés du PC.
+Les 100 derniers résultats sont enregistrés sur ce PC, dans
+%LOCALAPPDATA%\ObsidianSouris\historique-v1.txt. Ils restent disponibles
+après la fermeture du logiciel. Pour un résultat antérieur à aujourd’hui,
+la date s’affiche sous l’heure. Seul le Mouse Score de la session en cours
+est recalculé au lancement : les anciens résultats ne comptent ni dans la
+note, ni dans le comparateur de fréquences, ni dans les cartes PNG.
+
+Clique sur une ligne pour en copier le détail. Chaque résultat garde le nom de
+la souris tel qu’il était au moment du test. « Exporter en CSV » crée un
+fichier à l’endroit choisi avec tout l’historique enregistré. Le CSV inclut
+le nom de la souris et exclut les relevés du PC.
+
+« Exporter » enregistre l’historique complet — résultats et scores — dans un
+fichier texte Obsidian. « Importer » relit ce fichier après confirmation et
+remplace l’historique actuel ; un fichier illisible ou vide est refusé.
+« Rapport PNG » crée une image de synthèse de la session avec la date, les
+huit derniers résultats et leurs détails. Le nom de la souris y est masqué
+par défaut ; « Afficher le nom » l’ajoute au rapport.
+
+« Vider » ou « Vie privée » efface l’historique enregistré et le score de la
+session sans supprimer les fichiers déjà exportés. Si le fichier local est
+illisible, Historique l’indique et propose « Vider » pour le supprimer.
 
 RACCOURCIS
 
-Entrée démarre le test. Tab et Maj + Tab changent de commande.
-Échap annule ou revient à l’accueil. Ctrl + C copie le bilan affiché.
-Espace termine un test avancé en cours. F11 bascule le plein écran hors mesure.
+Entrée démarre le test. Sur le résultat, Tab et Maj + Tab changent de
+commande et Entrée relance la commande sélectionnée (Recommencer par
+défaut). Échap annule un test en cours ; sur le résultat
+immersif, il revient aux tests, ou à la liste Avancés pour un test avancé
+ou la qualité. Ctrl + C copie le bilan affiché. Espace termine le test DPI
+et les tests avancés ou qualité en cours. F11 bascule le plein écran hors
+mesure. F1 ouvre ou ferme l’aide de l’écran courant hors test.

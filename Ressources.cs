@@ -82,11 +82,11 @@ namespace TestSouris
                 Bloc(x,208,484,310,panneau,17,true);
                 Texte(i==0?"Processeur":"Mémoire résidente",x+24,243,18,blanc,1);
                 Texte(Unite(i==0?usage.Cpu:usage.Mio,unit),x+24,297,35,teinte,2);
-                Texte("Pic   "+Unite(i==0?usage.MaxCpu:usage.MaxRam,unit),x+457,299,15,gris,1,2);
+                Texte(L("Pic   ","Peak   ")+Unite(i==0?usage.MaxCpu:usage.MaxRam,unit),x+457,299,15,gris,1,2);
                 Courbe(i==0?usage.Charge:usage.Ram,x+25,361,432,102,teinte,true);
                 Texte("Ancien",x+25,490,14,gris);Texte("Maintenant",x+457,490,14,gris,0,2);
             }
-            Texte("Mémoire privée engagée     "+Unite(usage.Prive,"Mio"),49,560,18,blanc,1);
+            Texte(L("Mémoire privée engagée     ","Private committed memory     ")+Unite(usage.Prive,"Mio"),49,560,18,blanc,1);
             Texte("Le pourcentage CPU correspond à la part de la capacité totale utilisée par Obsidian.",49,603,15,gris);
             Texte("La mémoire résidente comprend les pages partagées. Les pics sont les maxima relevés depuis le lancement.",49,632,15,gris);
         }
