@@ -23,8 +23,10 @@ try {
         (Get-FileHash -LiteralPath $_ -Algorithm SHA256).Hash + '  ' + (Split-Path $_ -Leaf)
     } | Set-Content -Path build\SHA256SUMS.txt -Encoding Ascii
     Compress-Archive -LiteralPath ($files + 'build\SHA256SUMS.txt') -DestinationPath $zip -Force
-    (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash + '  ' + (Split-Path $zip -Leaf) |
-        Set-Content -Path build\SHA256-ZIP.txt -Encoding Ascii
+    $zipHash = (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash
+    $zipHash + '  ' + (Split-Path $zip -Leaf) | Set-Content -Path build\SHA256-ZIP.txt -Encoding Ascii
+    Copy-Item -LiteralPath $zip -Destination Obsidian-Mouse-Score-Windows-x64.zip -Force
+    $zipHash + '  Obsidian-Mouse-Score-Windows-x64.zip' | Set-Content -Path SHA256SUMS.txt -Encoding Ascii
     Get-Content build\SHA256-ZIP.txt
 } finally {
     Pop-Location

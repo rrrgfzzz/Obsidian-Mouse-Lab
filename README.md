@@ -68,6 +68,10 @@ Chaque fois que les trois tests forment un score complet, le score est ajouté �
 
 Dans **Historique**, **Rapport PNG** crée une image de synthèse de la session (date, tests, résultats, détails), avec le nom masqué par défaut et **Afficher le nom** pour l’inclure. **Exporter** et **Importer** échangent l’historique complet — résultats et scores — avec un fichier texte Obsidian. L’import demande confirmation avant de remplacer l’historique actuel. Dans **Avancés → Qualité du capteur**, un test de 12 secondes lancé à la fin du décompte mesure le tremblement au repos, la régularité du tracé lent et le gain de vitesse entre allers-retours lents et rapides ; ces indications décrivent le comportement et ne diagnostiquent pas une panne.
 
+![Résultat du test Qualité du capteur / Sensor quality test result](qualite.png)
+
+*Qualité du capteur — capture simulée · Sensor quality — simulated capture*
+
 ### Autres outils
 
 | Menu | Ce que tu peux faire |
@@ -95,10 +99,10 @@ Obsidian Mouse Lab runs offline on **Windows 11 x64 with .NET Framework 4.8**. T
 ### Run your first 4,000 Hz test
 
 1. Extract the ZIP and open **Obsidian.exe**. No installer or administrator access is required.
-2. Set your mouse to **4,000 Hz** in the manufacturer’s software. Select **4K** under **Cible** in Obsidian. This sets the chart reference only.
-3. Pick **5 s** for a quick check or **15 s** for repeated comparisons. Click **Lancer le test** to start.
+2. Set your mouse to **4,000 Hz** in the manufacturer’s software. Select **4K** under **Target** in Obsidian. This sets the chart reference only.
+3. Pick **5 s** for a quick check or **15 s** for repeated comparisons. Click **Start the test** to start.
 4. After the countdown, move in fast, steady circles. The test switches to immersive mode: the left bar and header disappear, and the large live rate, timer and wide chart fill the window. Keep the window in front. The test follows the first mouse you move and includes pauses.
-5. Hover over the chart to inspect individual dips. The large result card offers **Copy**, **Restart**, **Back to tests**, **Mouse Score** and **Compare**. Open **Historique** to find your last 100 results, even after quitting, and choose **Exporter en CSV**, **Exporter** or **Rapport PNG** to share them.
+5. Hover over the chart to inspect individual dips. The large result card offers **Copy**, **Restart**, **Back to tests**, **Mouse Score** and **Compare**. Open **History** to find your last 100 results, even after quitting, and choose **Export CSV**, **Export** or **PNG report** to share them.
 6. Press **F1** outside a test to open help for the current screen.
 
 ### Immersive test mode
@@ -119,24 +123,24 @@ The [simulated result](frequence.png) shows 19,560 movement reports in 5 seconds
 
 Open Score and use the same mouse for all three tests without unplugging it. The score uses the latest result for each test in this session.
 
-1. Fréquence (50%) uses the share of 100 ms intervals within 5% of the target.
-2. DPI réels (25%) requires the DPI set in your mouse software. Enter this value and measure a straight horizontal movement, ideally 20 cm. Fidelity is 100 minus the absolute percentage error, with a minimum of zero.
-3. Doubles clics (25%) requires at least 20 spaced single clicks on the same button. Press Space to finish. The score uses the percentage of intervals without an alert. Keep the same threshold when comparing runs.
+1. Frequency (50%) uses the share of 100 ms intervals within 5% of the target.
+2. Real DPI (25%) requires the DPI set in your mouse software. Enter this value and measure a straight horizontal movement, ideally 20 cm. Fidelity is 100 minus the absolute percentage error, with a minimum of zero.
+3. Double clicks (25%) requires at least 20 spaced single clicks on the same button. Press Space to finish. The score uses the percentage of intervals without an alert. Keep the same threshold when comparing runs.
 
-Hand motion and settings influence the score. It cannot diagnose a fault. Press Ctrl + S in Score to export a PNG, even if some results are missing. The PNG hides the name by default. Vie privée lets you clear the saved history and the score while keeping files you already exported.
+Hand motion and settings influence the score. It cannot diagnose a fault. Press Ctrl + S in Score to export a PNG, even if some results are missing. The PNG hides the name by default. Privacy lets you clear the saved history and the score while keeping files you already exported.
 
 ### Track progress and share
 
 Every time the three tests form a complete score, it is added to **Progression** (an identical score is not added twice): latest score, best score, average of the last five, change and chart. The page follows the active mouse, or shows all saved scores when no mouse is recognised. The last 60 complete scores stay on this PC with the history.
 
-In **Historique**, **Rapport PNG** creates a session summary image (date, tests, results, details) with the mouse name hidden by default; **Afficher le nom** includes it. **Exporter** and **Importer** exchange the full history — results and scores — as an Obsidian text file. Import asks for confirmation before replacing the current history. Under **Avancés → Sensor quality**, a 12-second test that starts at the end of the countdown measures rest tremor, slow-path regularity and speed gain between slow and fast back-and-forth moves; these indications describe behaviour and do not diagnose a fault.
+In **History**, **PNG report** creates a session summary image (date, tests, results, details) with the mouse name hidden by default; **Show name** includes it. **Export** and **Import** exchange the full history — results and scores — as an Obsidian text file. Import asks for confirmation before replacing the current history. Under **Advanced → Sensor quality**, a 12-second test that starts at the end of the countdown measures rest tremor, slow-path regularity and speed gain between slow and fast back-and-forth moves; these indications describe behaviour and do not diagnose a fault. See the [simulated sensor quality capture](qualite.png).
 
 | Menu | What you can do |
 | --- | --- |
 | Mouse Lab | Identify or rename a mouse and check buttons and scrolling in real time |
 | Tests | Estimate DPI with a ruler, measure click speed, reaction time and accuracy |
-| Avancés | Compare 1K, 2K, 4K and 8K runs, check double clicks, plot movement and measure sensor quality |
-| Mon PC | Monitor CPU and memory use, plus temperatures where drivers and sensors allow |
+| Advanced | Compare 1K, 2K, 4K and 8K runs, check double clicks, plot movement and measure sensor quality |
+| My PC | Monitor CPU and memory use, plus temperatures where drivers and sensors allow |
 | Style | Choose one of ten themes, import a local wallpaper, control animations and pick the interface language |
 
 **F1** opens the help for the current screen outside a test. **F11** toggles full screen. **Ctrl + 0** restores compact mode outside a test. **Esc** cancels a running test and closes the immersive result. **Ctrl + C** copies the result.
@@ -157,9 +161,13 @@ Run the following command in PowerShell from the project root. It builds `build\
 Pour compiler uniquement l’application, lance `.\build.cmd`. Aucun paquet NuGet requis.  
 To build just the app, run `.\build.cmd`. No NuGet packages are required.
 
-Avec PowerShell sous Windows, `.\release.ps1` compile, teste et crée le ZIP portable et ses empreintes SHA-256 dans `build`. L’option `-CertThumbprint` permet au mainteneur de signer le programme avec un certificat de signature de code déjà installé dans son magasin personnel. Sans cette option, le programme reste non signé. Le workflow GitHub Actions produit une archive de test sans publication automatique.
+Avec PowerShell sous Windows, `.\release.ps1` compile, teste et crée le ZIP portable et ses empreintes SHA-256 dans `build`. Le script copie aussi le ZIP à la racine du dépôt, `Obsidian-Mouse-Score-Windows-x64.zip`, et met à jour `SHA256SUMS.txt`. L’option `-CertThumbprint` permet au mainteneur de signer le programme avec un certificat de signature de code déjà installé dans son magasin personnel. Sans cette option, le programme reste non signé. Le workflow GitHub Actions produit une archive de test sans publication automatique.
 
-Run `.\release.ps1` in Windows PowerShell to build, test and package the portable ZIP with SHA-256 checksums in `build`. Maintainers can pass `-CertThumbprint` to sign with an existing code signing certificate in their personal store. The default build is unsigned. GitHub Actions creates a test artifact without publishing a release.
+Pour publier une version, lance `.\release.ps1`, crée un tag Git (par exemple `v2.0.0`), pousse le commit et le tag, puis crée la release GitHub avec la section correspondante de `CHANGELOG.md` et les fichiers `Obsidian-Mouse-Score-Windows-x64.zip` et `SHA256SUMS.txt`.
+
+Run `.\release.ps1` in Windows PowerShell to build, test and package the portable ZIP with SHA-256 checksums in `build`. The script also copies the ZIP to the repository root as `Obsidian-Mouse-Score-Windows-x64.zip` and updates `SHA256SUMS.txt`. Maintainers can pass `-CertThumbprint` to sign with an existing code signing certificate in their personal store. The default build is unsigned. GitHub Actions creates a test artifact without publishing a release.
+
+To publish a release, run `.\release.ps1`, create a Git tag (for example `v2.0.0`), push the commit and tag, then create the GitHub release with the matching `CHANGELOG.md` section and the `Obsidian-Mouse-Score-Windows-x64.zip` and `SHA256SUMS.txt` files.
 
 ## Contribuer · Contribute
 

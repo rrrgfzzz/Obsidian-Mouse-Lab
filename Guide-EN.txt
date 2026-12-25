@@ -4,25 +4,25 @@ Windows 11 x64  •  .NET Framework 4.8  •  French / English interface
 Extract the ZIP and open Obsidian.exe. The app runs offline without an
 installer or administrator access. The executable is unsigned. The interface
 starts in French and can be switched to English in Style → Interface language;
-this guide follows the English labels. See the separate Sources archive for
-the C# source, tests and build script.
+this guide follows the English labels. The C# source, tests and build script
+are in the project's GitHub repository.
 
 MOUSE SCORE
 
 Open Score and use the same mouse for all three tests without unplugging it.
 The score uses the latest result for each test in this session.
 
-1. Fréquence (50%) uses the share of 100 ms intervals within 5% of the target.
-2. DPI réels (25%) requires the DPI set in your mouse software. Enter this
+1. Frequency (50%) uses the share of 100 ms intervals within 5% of the target.
+2. Real DPI (25%) requires the DPI set in your mouse software. Enter this
    value and measure a straight horizontal movement, ideally 20 cm. Fidelity
    is 100 minus the absolute percentage error, with a minimum of zero.
-3. Doubles clics (25%) requires at least 20 spaced single clicks on the same
+3. Double clicks (25%) requires at least 20 spaced single clicks on the same
    button. Press Space to finish. The score uses the percentage of intervals
    without an alert. Keep the same threshold when comparing runs.
 
 Hand motion and settings influence the score. It cannot diagnose a fault.
 Press Ctrl + S in Score to export a PNG, even if some results are missing.
-The PNG hides the name by default. Vie privée lets you clear the saved history
+The PNG hides the name by default. Privacy lets you clear the saved history
 and the score while keeping files you already exported.
 
 SCORES OVER TIME  /  PROGRESSION
@@ -48,21 +48,21 @@ Press F1 on any screen outside a test to open help for the current page.
 F1 or Esc closes it; clicking beside the panel also closes it. The Close
 button is reachable with Tab and Enter.
 
-YOUR FIRST POLLING RATE TEST  /  FRÉQUENCE
+YOUR FIRST POLLING RATE TEST  /  FREQUENCY
 
 1. Set the polling rate in the mouse manufacturer's software. If necessary,
    check the settings for the receiver and the current connection mode.
 2. Move your mouse over the home screen and check the device name at the top.
    A wireless receiver name such as "4K NRF Dongle" is normal.
-3. Under Cible (target), select 1K, 2K, 4K or 8K to match the setting.
+3. Under Target, select 1K, 2K, 4K or 8K to match the setting.
    Choosing 4K draws a reference at 4,000 Hz. It leaves the hardware unchanged.
-4. Choose 5 or 15 seconds under Durée (duration). Click Lancer le test or
+4. Choose 5 or 15 seconds under Duration. Click Start the test or
    press Enter. After the two-second countdown, move the mouse to begin.
 5. Keep the window in front and move in quick, steady circles throughout
    the run. The pointer can reach the screen edge. The test and its result
    use immersive mode (see IMMERSIVE TEST MODE). Esc cancels the test.
 6. Hover over the chart to inspect individual intervals. Press Ctrl+C to
-   copy the summary. To keep several runs, export them from Historique.
+   copy the summary. To keep several runs, export them from History.
 
 READING THE RESULTS
 
@@ -92,65 +92,65 @@ manufacturer's software. Repeat three 15-second runs at the same DPI
 with continuous motion. Compare the averages, pauses and graph. A low
 average by itself cannot diagnose a faulty mouse.
 
-COMPARING SETTINGS  /  AVANCÉS
+COMPARING SETTINGS  /  ADVANCED
 
-Open Comparateur de fréquences. Configure a supported rate in the mouse
-software and run its matching row. Click Comparer after each run and repeat
+Open Polling rate comparison. Configure a supported rate in the mouse
+software and run its matching row. Click Compare after each run and repeat
 with the other rates. The table keeps the latest result per target for the
 active mouse in this session. Device changes can clear the comparison table.
-Your session results remain in Historique.
+Your session results remain in History.
 
 DEVICE INFORMATION  /  MOUSE LAB
 
-Suivi auto follows the last mouse used in the window. Click the name or
+Auto follow follows the last mouse used in the window. Click the name or
 tracking button to select a specific interface for Mouse Lab. Unplug the
-device or select Suivi automatique to return to automatic tracking.
+device or select Automatic follow to return to automatic tracking.
 This selection applies only to Mouse Lab. Some keyboards also expose a
 mouse interface. Move the mouse to identify the correct entry.
 
-Renommer saves a friendly name. Clear it and confirm to restore the
-Windows name. Modifier le surnom on the home screen is temporary. Neither
+Rename saves a friendly name. Clear it and confirm to restore the
+Windows name. Edit nickname on the home screen is temporary. Neither
 action changes Windows settings. Two mice sharing a receiver may appear
 as one device. A different USB port or a switch to wired mode may require
 a new nickname.
 
 The 2D diagram lights up for left, right, middle and two side buttons.
-Molette displays vertical and horizontal wheel totals. Brief events stay
+Wheel displays vertical and horizontal wheel totals. Brief events stay
 visible for about 0.2 seconds. Clicks in the interface may also be counted.
-Remettre à zéro resets the displayed device's counters. Disconnecting it
+Reset resets the displayed device's counters. Disconnecting it
 also resets them. Live polling uses ten complete 50 ms intervals. A still
 mouse can show 0 Hz.
 
 OTHER TESTS  /  TESTS
 
-DPI réels — Select a distance. Align the sensor with a mark next to a
+Real DPI — Select a distance. Align the sensor with a mark next to a
 ruler. Press Space, slide the mouse horizontally by that distance without
 lifting or turning it, stop, and press Space again. The estimate divides
 horizontal counts by distance in inches. A 20 cm run reduces the effect
 of small alignment errors.
 
-Vitesse de clic — The first left click inside the test area starts five
+Click speed — The first left click inside the test area starts five
 seconds of counting. Use one mouse throughout.
-Réflexes — Wait for green, then click. The five-trial average includes
+Reflex test — Wait for green, then click. The five-trial average includes
 display and input processing time as well as your response.
-Précision — Hit 15 targets. Accuracy is the share of successful clicks
+Accuracy — Hit 15 targets. Accuracy is the share of successful clicks
 inside the play area. Timing starts when the first target appears.
 
-ADVANCED TESTS  /  AVANCÉS
+ADVANCED TESTS  /  ADVANCED
 
-Select a test and press Enter. Stay inside the window and avoid Annuler
-(cancel). Press Space to finish early and save a result where supported.
+Select a test and press Enter. Stay inside the window; Esc cancels the test.
+Press Space to finish early and save a result where supported.
 
-Boutons et molette — Test five buttons and both scroll directions.
+Buttons and wheel — Test five buttons and both scroll directions.
 Try horizontal scrolling if supported. One wheel step equals 120 units.
-Doubles clics — Choose a threshold of 20, 40 or 60 ms. Make deliberate
+Double clicks — Choose a threshold of 20, 40 or 60 ms. Make deliberate
 single clicks with pauses. An alert means a button was pressed again
 within the threshold after release. Windows can batch events, so repeat
 the test before drawing conclusions about a switch.
-Trajectoire — Draw lines or circles for ten seconds. The path scales to
+Path — Draw lines or circles for ten seconds. The path scales to
 fit the view. Coordinates are sensor counts. The drawing is sampled while
 the counters include all accepted movements. The summary keeps the numbers.
-Qualité du capteur / Sensor quality — Lasts 12 seconds after the countdown
+Sensor quality — Lasts 12 seconds after the countdown
 and describes sensor behaviour. Timing starts by itself when the 2-second
 countdown ends: keep the mouse still during the first 3 seconds. Phase 1, 3 s still: tremor is the maximum
 excursion in counts. Phase 2, 4 s slow diagonal: smoothing scores path
@@ -159,19 +159,20 @@ regularity out of 100 (useful travel and aligned movement). Phases 3 and 4,
 of fast speed to slow speed, in counts per second. Values are indicative
 and do not diagnose a fault. Space finishes early.
 
-SYSTEM MONITORING  /  MON PC
+SYSTEM MONITORING  /  MY PC
 
 The dashboard samples about every two seconds while visible. CPU usage
 needs two readings. Disk usage is the occupied share of the Windows volume.
 The GPU belongs to the primary display. GPU temperature and video memory
 depend on driver support. CPU temperature requires compatible sensors
 published over WMI by Libre Hardware Monitor or Open Hardware Monitor.
-Obsidian installs no sensor driver. A dash or Indisponible means unavailable.
+Obsidian installs no sensor driver.
 
-Open Détails in Mouse Lab or Mon PC to see Obsidian's CPU usage, working
+Open Details in Mouse Lab or My PC to see Obsidian's CPU usage, working
 set and private committed memory. CPU usage is normalized across logical
 processors. These figures do not measure electrical power. Charts keep
 60 readings. Sampling pauses during tests and while minimized.
+A dash or Unavailable means the value cannot be read.
 
 APPEARANCE  /  STYLE
 
@@ -206,7 +207,7 @@ relevant. Esc closes the result: it returns to the home screen for quick
 tests, to the Advanced list for advanced tests and sensor quality. The
 background stays still during the run to keep it smooth.
 
-HISTORY AND PRIVACY  /  HISTORIQUE
+HISTORY AND PRIVACY  /  HISTORY
 
 The last 100 results are saved on this PC in
 %LOCALAPPDATA%\ObsidianSouris\historique-v1.txt and remain available
@@ -214,21 +215,21 @@ after you quit. For a result from an earlier day, the date appears under
 the time. Only the current session feeds Mouse Score: loaded results do
 not count in the score, the frequency comparison or the PNG cards.
 
-Click a row to copy it or choose Exporter en CSV to save the saved history
+Click a row to copy it or choose Export CSV to save the saved history
 to a file you choose. Each result keeps the mouse name as it was at test
 time. The CSV includes mouse names. Check them before sharing. PC readings
 are excluded.
 
-Exporter (Export) saves the full history — results and scores — to an
-Obsidian text file. Importer (Import) reads that file after confirmation and
-replaces the current history; unreadable or empty files are refused. Rapport
-PNG creates a session summary image with the date, up to eight latest results
+Export saves the full history — results and scores — to an
+Obsidian text file. Import reads that file after confirmation and
+replaces the current history; unreadable or empty files are refused. PNG
+report creates a session summary image with the date, up to eight latest results
 and their details. The mouse name is hidden by default; Show name adds it to
 the report.
 
-Vider or Vie privée erases the saved history and the session score without
+Clear or Privacy erases the saved history and the session score without
 deleting files you already exported. If the local file is unreadable,
-Historique says so and offers Vider to delete it. Settings, history, saved
+History says so and offers Clear to delete it. Settings, history, saved
 nicknames and per-mouse settings stay on your computer under
 %LOCALAPPDATA%\ObsidianSouris. Preferences use preferences-v5.txt, history
 historique-v1.txt and per-mouse settings preferences-v5.txt.reglages.

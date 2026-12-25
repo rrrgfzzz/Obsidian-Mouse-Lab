@@ -14,7 +14,7 @@ This update turns Obsidian Mouse Lab into a complete tracking tool: Mouse Score,
 - **Progression** : dernier score, meilleur score, moyenne des cinq derniers, évolution et courbe, pour la souris active ou pour toutes les souris enregistrées.
 - **Qualité du capteur** : un test de 12 secondes mesure le tremblement au repos, la régularité du tracé en diagonale lente et le gain de vitesse entre allers-retours lents et rapides. Les indications décrivent le comportement, sans diagnostiquer une panne.
 - **Mode test immersif** : dès qu’un test démarre (tests rapides, tests avancés ou qualité), la barre latérale, l’en-tête et les cartes disparaissent. Le grand chiffre, le chrono, la cible et une courbe large occupent la fenêtre sur le décor du thème, teinté selon le test. Le résultat s’affiche dans une grande carte avec **Copier**, **Recommencer**, **Retour**, et **Mouse Score**, **Comparer** ou **DPI de réf.** selon le test.
-- **Interface anglaise** : choisis Français ou English dans **Style**. Les guides, l’aide F1 et les exports suivent la langue choisie.
+- **Interface anglaise** : choisis Français ou English dans **Style**. L’aide F1 et les exports suivent la langue choisie ; les deux guides sont fournis séparément en français et en anglais.
 - **Aide F1** contextuelle sur chaque écran, en français et en anglais.
 - **Réglages mémorisés par souris** : cible de fréquence, distance DPI, DPI de référence, seuil de doubles clics et surnom sont rappelés pour chaque souris reconnue.
 - **Quatre nouveaux thèmes** : Sabre, Ange, Cristal et Éclat portent le total à dix thèmes, avec une galerie dédiée dans **Style**.
@@ -50,7 +50,7 @@ Remplace l’ancien dossier par le nouveau ZIP et ouvre **Obsidian.exe**. Tes r�
 - **Progress**: latest score, best score, average of the last five, change and chart, for the active mouse or for all saved mice.
 - **Sensor quality**: a 12-second test measures rest tremor, slow-diagonal regularity and speed gain between slow and fast back-and-forth moves. The results describe behaviour and do not diagnose a fault.
 - **Immersive test mode**: as soon as a test starts (quick tests, advanced tests or quality), the sidebar, header and cards disappear. The large figure, timer, target and a wide chart fill the window over the theme background, tinted for the test. The result appears in a large card with **Copy**, **Restart**, **Back**, plus **Mouse Score**, **Compare** or **Ref. DPI** where relevant.
-- **English interface**: pick Français or English in **Style**. Guides, F1 help and exports follow the chosen language.
+- **English interface**: pick Français or English in **Style**. F1 help and exports follow the chosen language; separate French and English guides are included.
 - **Contextual F1 help** on every screen, in French and English.
 - **Per-mouse settings**: frequency target, DPI distance, reference DPI, double-click threshold and nickname are restored for each recognised mouse.
 - **Four new themes**: Sabre, Ange, Cristal and Éclat bring the total to ten themes, with a dedicated gallery in **Style**.

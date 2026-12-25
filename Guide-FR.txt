@@ -3,7 +3,8 @@ Test de souris et suivi des performances pour Windows 11 x64
 
 Extrais l’archive et ouvre Obsidian.exe. Le programme fonctionne en local,
 sans installation, sans musique et sans droits administrateur. La version portable est
-sans signature numérique. Le code est fourni dans l’archive Sources.
+sans signature numérique. Le code source, les tests et le script de compilation
+sont dans le dépôt GitHub du projet.
 
 MOUSE SCORE
 
